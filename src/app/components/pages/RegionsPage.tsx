@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useGetRegionsQuery } from "../../state/slices/api/regionsApi";
+import {ListGroup, ListGroupItem, Container } from "reactstrap"
 
 export const RegionsPage = () => {
     const { code } = useParams<{ code: string }>();
@@ -9,15 +10,15 @@ export const RegionsPage = () => {
     if (error) return <p>Failed to load regions.</p>;
 
     return (
-        <section>
+        <Container>
             <h1>Regions for {code}</h1>
             <p>{regions?.length} regions loaded</p>
-            <ul>
+            <ListGroup>
                 {regions?.map((r) => (
-                    <li key={r.id}>{r.name}</li>
+                    <ListGroupItem key={r.id}>{r.name}</ListGroupItem>
                 ))}
-            </ul>
-        </section>
+            </ListGroup>
+        </Container>
     );
 };
 
