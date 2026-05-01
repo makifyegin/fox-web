@@ -14,7 +14,7 @@ export const RegionsPage = () => {
             <h1>Regions for {code}</h1>
             <p>{regions?.length} regions loaded</p>
             <ListGroup>
-                {regions?.map((r) => (
+                {regions?.map((r) => (  
                     <ListGroupItem key={r.id}>{r.name}</ListGroupItem>
                 ))}
             </ListGroup>

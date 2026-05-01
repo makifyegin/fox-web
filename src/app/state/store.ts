@@ -14,3 +14,7 @@ setupListeners(store.dispatch);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
+
+if (import.meta.env.DEV) {
+    (window as unknown as { store: typeof store }).store = store;
+}
